@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3d">
+<title>අමිල සම්පත් | ගණිතය 7 | කුලක</title>
+<style>
+:root{--navy:#101b3d;--deep:#081126;--gold:#ffd166;--cyan:#62e6ef;--pink:#ff6b9a;--green:#4ade80;--white:#f8fbff}
+*{box-sizing:border-box} body{margin:0;font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,sans-serif;background:radial-gradient(circle at 15% 10%,#243c78 0,#101b3d 38%,#080f22 100%);color:var(--white);min-height:100vh}
+button,input{font:inherit}.wrap{max-width:980px;margin:auto;padding:18px}
+.hero{position:relative;overflow:hidden;border:1px solid #f8d77b88;border-radius:26px;padding:26px 22px;background:linear-gradient(130deg,#182b5aee,#10172ff5);box-shadow:0 18px 55px #0008;text-align:center}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#ffd16666;font-size:90px}.hero:before{left:12px;top:0}.hero:after{right:18px;bottom:-15px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:1px}.teacher{font-size:clamp(28px,6vw,48px);font-weight:1000;color:#fff;text-shadow:0 3px 0 #a56b12,0 0 22px #ffd16666;margin:6px 0}
+.subject{font-size:clamp(34px,8vw,66px);font-weight:1000;color:var(--gold);line-height:1.15;text-shadow:0 4px 0 #8b5c13,0 0 24px #ffd16677;margin:8px 0}
+.lesson{font-size:clamp(19px,4vw,27px);font-weight:800;color:#b8f7ff}
+.pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:15px}.pill{background:#ffffff12;border:1px solid #ffffff35;border-radius:99px;padding:8px 13px;font-size:14px}
+.panel{background:#ffffff0d;border:1px solid #ffffff25;border-radius:22px;padding:20px;margin-top:18px;box-shadow:0 10px 30px #0003}
+h2{margin:0 0 12px;color:var(--gold)}.intro{text-align:center;line-height:1.9;color:#e5edff}
+.btn{border:0;border-radius:14px;padding:13px 19px;font-weight:900;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#ffe08a,#ffb52e);color:#271900;box-shadow:0 6px 18px #ffbd4a44}.secondary{background:#263b70;color:white;border:1px solid #91b4ff66}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:#d9e6ff;font-weight:800}.track{height:10px;background:#ffffff1b;border-radius:99px;overflow:hidden;margin:12px 0 18px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .35s}
+.qnum{color:var(--cyan);font-weight:900}.question{font-size:clamp(19px,4vw,25px);line-height:1.65;font-weight:850;margin:12px 0 18px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}.option{background:#17264d;border:1px solid #7896d566;color:white;border-radius:15px;padding:14px;text-align:left;cursor:pointer;min-height:58px}.option:hover{border-color:var(--gold);background:#223969}.option:disabled{cursor:default;opacity:1}.option.correct{border:2px solid var(--green);background:#145a43}.option.wrong{border:2px solid var(--pink);background:#642b48}
+.diagram{background:#f7fbff;color:#142344;border-radius:16px;padding:14px;margin:14px auto;max-width:520px;text-align:center}.venn{width:100%;max-width:450px;height:auto}.feedback{margin-top:16px;border-radius:16px;padding:15px;background:#ffffff12;border:1px solid #ffffff35;line-height:1.8}.feedback.good{border-color:#4ade8088;background:#145a433d}.feedback.bad{border-color:#ff6b9a99;background:#642b483d}
+.mascot{display:flex;align-items:center;gap:13px;margin-top:12px;animation:pop .45s ease both}.face{font-size:54px;animation:bob 1.5s infinite ease-in-out}.bubble{background:#fff;color:#142344;border-radius:17px;padding:12px 15px;font-weight:750;flex:1;line-height:1.65}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-5px) rotate(3deg)}}
+.result{text-align:center}.score{font-size:clamp(42px,10vw,72px);font-weight:1000;color:var(--gold)}.grade{font-size:34px;color:#fff;font-weight:1000}.namebox{width:100%;max-width:430px;padding:13px;border-radius:12px;border:1px solid #ffffff55;background:#0c1732;color:white;margin:8px auto}
+.certificate{background:#fffaf0;color:#18213c;border:10px double #c69a36;border-radius:10px;padding:25px;margin-top:18px;text-align:center;display:none}.certificate h2{color:#9b6b13;font-size:30px}.seal{display:inline-block;border:3px solid #b48a2d;border-radius:50%;padding:14px;color:#9b6b13;font-weight:900;margin:8px}
+footer{text-align:center;color:#b9c7e8;padding:20px;font-size:13px}.small{font-size:13px;color:#b9c7e8;line-height:1.7}
+@media(max-width:620px){.options{grid-template-columns:1fr}.wrap{padding:11px}.hero{padding:23px 13px}.panel{padding:15px}}
+@media print{body{background:white;color:#111}.wrap>*:not(#certificate){display:none!important}#certificate{display:block!important;margin:0;border:10px double #b48a2d;page-break-inside:avoid}.certificate{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">විශේෂ සජීවී මාර්ගගත ප්‍රශ්න පත්‍රය</div>
+  <div class="teacher">අමිල සම්පත්</div>
+  <div class="subject">ගණිතය 7</div>
+  <div class="lesson">දෙවන පාඩම • කුලක</div>
+  <div class="pills"><span class="pill">ප්‍රශ්න 25</span><span class="pill">මුළු ලකුණු 100</span><span class="pill">සිංහල මාධ්‍යය</span></div>
+</header>
+
+<section id="welcome" class="panel intro">
+  <h2>ආයුබෝවන් දුවේ පුතේ! 🌟</h2>
+  <p>අද අපි <b>කුලක</b> පාඩමෙන් ඔබේ දැනුම පරීක්ෂා කරමු.</p>
+  <p>සෑම ප්‍රශ්නයකටම ලකුණු 4 බැගින් ලැබේ. පිළිතුර තෝරාගත් පසු නිවැරදි පිළිතුර සහ පැහැදිලි කිරීම පෙන්වනු ලැබේ.</p>
+  <p><b>කොටස්:</b> කුලක නම් කිරීම • අවයව සඟල වරහන් තුළ දැක්වීම • වෙන් රූප සටහන්</p>
+  <p class="small">නිහඬව හෝ සංගීතය සමඟ අධ්‍යයනය කළ හැකිය. සංගීතය ආරම්භ වන්නේ ඔබ බොත්තම ඔබන විට පමණි.</p>
+  <div class="row">
+    <button class="btn primary" onclick="startQuiz()">ප්‍රශ්න පත්‍රය ආරම්භ කරමු ▶</button>
+    <button class="btn secondary" id="musicBtn" onclick="toggleMusic()">♫ සංගීතය ක්‍රියාත්මක කරන්න</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="topline"><span id="part">කොටස 1</span><span id="progressText">ප්‍රශ්නය 1 / 25</span><span id="scoreText">ලකුණු: 0</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="qnum" id="qnum"></div>
+  <div class="question" id="question"></div>
+  <div id="visual"></div>
+  <div class="options" id="options"></div>
+  <div id="feedback"></div>
+  <div class="row"><button id="nextBtn" class="btn primary hidden" onclick="nextQuestion()">ඊළඟ ප්‍රශ්නය ➜</button></div>
+</section>
+
+<section id="finish" class="panel result hidden">
+  <h2>🎉 ප්‍රශ්න පත්‍රය අවසන්!</h2>
+  <div class="score" id="finalScore">0 / 100</div>
+  <div class="grade" id="finalGrade"></div>
+  <p id="message"></p>
+  <input id="studentName" class="namebox" placeholder="ඔබගේ සම්පූර්ණ නම මෙහි ලියන්න" maxlength="70">
+  <div class="row">
+    <button class="btn primary" onclick="makeCertificate()">සහතිකය සකස් කරන්න</button>
+    <button class="btn secondary" onclick="sendResult()">ප්‍රතිඵල WhatsApp කරන්න</button>
+    <button class="btn secondary" onclick="location.reload()">නැවත උත්සාහ කරන්න</button>
+  </div>
+  <div id="certificate" class="certificate">
+    <div style="color:#9b6b13;font-weight:900;letter-spacing:3px">අමිල සම්පත් • ගණිත අධ්‍යයන වැඩසටහන</div>
+    <h2>ජයග්‍රහණ සහතිකය</h2>
+    <div style="font-size:18px">මෙම සහතිකය පිරිනමනු ලබන්නේ</div>
+    <div id="certName" style="font-size:28px;font-weight:900;margin:15px;color:#14264d">ශිෂ්‍යයාගේ නම</div>
+    <div>7 ශ්‍රේණිය • ගණිතය • දෙවන පාඩම – කුලක</div>
+    <p>පැවැත්වූ මාර්ගගත ප්‍රශ්න පත්‍රයට සාර්ථකව සහභාගී වී</p>
+    <div id="certScore" style="font-size:26px;font-weight:900;color:#9b6b13"></div>
+    <div id="certGrade" style="font-size:24px;font-weight:900"></div>
+    <p>ලබාගැනීම වෙනුවෙන් මෙම සහතිකය පිරිනමනු ලැබේ.</p>
+    <div class="seal">අමිල සම්පත්<br>ගුරු මුද්‍රාව</div>
+    <div style="margin-top:10px;font-weight:800">අමිල සම්පත් | 071-8381690</div>
+  </div>
+  <div class="row"><button id="printBtn" class="btn primary hidden" onclick="window.print()">සහතිකය මුද්‍රණය / PDF ලෙස සුරකින්න</button></div>
+</section>
+<footer>අමිල සම්පත් • ගණිතය 7 • 071-8381690<br>දැනුමෙන් ඉදිරියටම යමු! ✨</footer>
+</div>
+<script>
+const questions = [
+{part:"කුලක නම් කිරීම",q:"පහත දැක්වෙන අවස්ථා අතරින් කුලකයක් ලෙස පැහැදිලිව හඳුනාගත හැක්කේ කුමක්ද?",o:["ලස්සන මල්","මාසයක දින 32ට අඩු දින","ශ්‍රී ලංකාවේ සතියේ දින","හොඳ සිසුන්"],a:2,e:"'ශ්‍රී ලංකාවේ සතියේ දින' යන්න නිශ්චිතව හඳුනාගත හැකි අවයව සමූහයකි. 'ලස්සන' සහ 'හොඳ' වැනි වචන පුද්ගලයා අනුව වෙනස් විය හැකිය."},
+{part:"කුලක නම් කිරීම",q:"සතියේ දිනවල කුලකය D ලෙස නම් කර ඇත. එහි නිවැරදි ලිවීම කුමක්ද?",o:["D = {සඳුදා, අඟහරුවාදා, බදාදා, බ්‍රහස්පතින්දා, සිකුරාදා, සෙනසුරාදා, ඉරිදා}","D = සඳුදා, අඟහරුවාදා","{D} = සතිය","D = {දින}"],a:0,e:"කුලකය මුලින්ම ඉංග්‍රීසි කැපිටල් අකුරකින් නම් කර, අවයව සඟල වරහන් තුළ ලියයි."},
+{part:"කුලක නම් කිරීම",q:"A = {2, 4, 6, 8} නම්, A කුලකයේ අවයව ගණන කීයද?",o:["2","3","4","8"],a:2,e:"2, 4, 6 සහ 8 යන අවයව හතරක් ඇත. එබැවින් අවයව ගණන 4 කි."},
+{part:"කුලක නම් කිරීම",q:"5ට අඩු ධන පූර්ණ සංඛ්‍යා කුලකය නිවැරදිව නම් කර ඇත්තේ කුමක්ද?",o:["A = {0,1,2,3,4}","B = {1,2,3,4}","C = {5,6,7}","D = {1,2,3,4,5}"],a:1,e:"ධන පූර්ණ සංඛ්‍යා 1 සිට ආරම්භ වේ. 5ට අඩු ඒවා 1, 2, 3, 4 වේ."},
+{part:"කුලක නම් කිරීම",q:"'සම සංඛ්‍යා' යන කුලකය දැක්වීමට වඩාත් සුදුසු නම් කිරීම කුමක්ද?",o:["A","7","{ }","සම"],a:0,e:"කුලක නම් කිරීම සඳහා සාමාන්‍යයෙන් ඉංග්‍රීසි කැපිටල් අකුරක්, උදාහරණයක් ලෙස A, භාවිත කරයි."},
+{part:"කුලක නම් කිරීම",q:"P = {රතු, නිල්, කොළ} යන කුලකයේ අවයවයක් නොවන්නේ කුමක්ද?",o:["රතු","නිල්","කොළ","කහ"],a:3,e:"P කුලකයේ ඇත්තේ රතු, නිල් සහ කොළ පමණි. කහ එහි අවයවයක් නොවේ."},
+{part:"කුලක නම් කිරීම",q:"පහත කුලක අතරින් අවයව දෙකක් පමණක් ඇති කුලකය තෝරන්න.",o:["{1,2}","{1,2,3}","{2,4,6,8}","{a,b,c,d}"],a:0,e:"{1,2} තුළ අවයව දෙකකි: 1 සහ 2."},
+{part:"කුලක නම් කිරීම",q:"A = {a, e, i, o, u} කුලකය නම් කර ඇත්තේ කුමන අවයව සමූහයද?",o:["ව්‍යංජන අකුරු","ස්වර අකුරු","ඉලක්කම්","සංඛ්‍යා"],a:1,e:"a, e, i, o, u යනු ඉංග්‍රීසි භාෂාවේ ස්වර අකුරු පහයි."},
+
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"10ට අඩු ස්වාභාවික සංඛ්‍යා කුලකය සඟල වරහන් තුළ ලියන්න.",o:["{1,2,3,4,5,6,7,8,9}","{0,1,2,3,4,5,6,7,8,9,10}","{2,4,6,8}","{1,3,5,7,9,10}"],a:0,e:"10ට අඩු ස්වාභාවික සංඛ්‍යා 1 සිට 9 දක්වා වේ. ඒවා සඟල වරහන් තුළ ලියයි."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"12 හි සාධක කුලකය නිවැරදිව දැක්වෙන්නේ කුමක්ද?",o:["{1,2,3,4,6,12}","{2,4,6,8,10,12}","{1,3,5,7,9,11}","{12,24,36}"],a:0,e:"12 ඉතිරි නැතිව බෙදිය හැකි ධන පූර්ණ සංඛ්‍යා 1, 2, 3, 4, 6 සහ 12 වේ."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"20ට අඩු 5හි ගුණාකාර කුලකය කුමක්ද?",o:["{5,10,15}","{5,10,15,20}","{1,5,10,15}","{10,20,30}"],a:0,e:"20ට අඩු 5හි ධන ගුණාකාර 5, 10, 15 වේ. 20 එයට අඩු නොවන නිසා ඇතුළත් නොවේ."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"'MATHEMATICS' යන වචනයේ වෙනස් ඉංග්‍රීසි අකුරු කුලකයක් ලෙස දැක්වූ විට නිවැරදි පිළිතුර කුමක්ද?",o:["{M,A,T,H,E,I,C,S}","{M,A,T,H,E,M,A,T,I,C,S}","{M,A,T,H,E}","{M,A,T,H,E,I,C,S,S}"],a:0,e:"කුලකයක එකම අවයවය නැවත නැවත ලියන්නේ නැත. MATHEMATICS හි වෙනස් අකුරු M, A, T, H, E, I, C, S වේ."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"30ට අඩු 3හි ධන ගුණාකාර කුලකය තෝරන්න.",o:["{3,6,9,12,15,18,21,24,27}","{3,6,9,12,15,18,21,24,27,30}","{1,3,6,9}","{3,9,15,21}"],a:0,e:"30ට අඩු 3හි ධන ගුණාකාර 3 සිට 27 දක්වා 3 බැගින් වේ."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"A = {1,3,5,7} නම් A කුලකයේ විෂම සංඛ්‍යා මොනවාද?",o:["1, 3, 5, 7","2, 4, 6, 8","1, 2, 3, 4","3, 5, 7, 9"],a:0,e:"A කුලකයේ අවයව සියල්ලම විෂම සංඛ්‍යා වේ: 1, 3, 5, 7."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"20 සහ 30 අතර ඇති 10හි ගුණාකාරය කුලකයක් ලෙස ලියන්න.",o:["{10,20,30}","{20}","{30}","{10,30}"],a:1,e:"20 සහ 30 අතර ඇති සංඛ්‍යාවක් ලෙස 10හි ගුණාකාරය 20 පමණි. 'අතර' යන්නෙන් සීමා දෙක ඇතුළත් නොවේ."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"A = {2,4,6,8,10} කුලකයේ 6ට වඩා විශාල අවයව සඟල වරහන් තුළ තෝරන්න.",o:["{2,4}","{6,8,10}","{8,10}","{2,4,6}"],a:2,e:"6ට වඩා විශාල අවයව 8 සහ 10 පමණි."},
+{part:"අවයව සඟල වරහන් තුළ දැක්වීම",q:"'සඳුදා, බදාදා, සිකුරාදා' යන අවයව සහිත කුලකය නිවැරදිව ලියන්න.",o:["{සඳුදා, බදාදා, සිකුරාදා}","(සඳුදා, බදාදා, සිකුරාදා)","[සඳුදා, බදාදා, සිකුරාදා]","{සතිය}"],a:0,e:"කුලකයක අවයව සඟල වරහන් { } තුළ ලියනු ලැබේ."},
+
+{part:"වෙන් රූප සටහන්",q:"රූපයේ A කුලකයේ අවයව ගණන කීයද?",v:"singleA",o:["2","3","4","5"],a:1,e:"A කුලකය තුළ 1, 2, 3 යන අවයව තුනක් ඇත."},
+{part:"වෙන් රූප සටහන්",q:"රූපයේ B කුලකයේ අවයව ලෙස දැක්වෙන්නේ මොනවාද?",v:"singleB",o:["1, 2","3, 4","5, 6","7, 8"],a:2,e:"B කුලකයේ සඟල වරහන් තුළ දැක්වෙන අවයව 5 සහ 6 වේ."},
+{part:"වෙන් රූප සටහන්",q:"රූපයේ A කුලකයට අයත් අවයව නිවැරදිව ලියා ඇත්තේ කුමක්ද?",v:"singleA",o:["{1,2}","{1,2,3}","{2,3,4}","{3,4,5}"],a:1,e:"A කුලකය තුළ 1, 2 සහ 3 යන අවයව අඩංගු වේ."},
+{part:"වෙන් රූප සටහන්",q:"රූපයේ A සහ B ලෙස නම් කර ඇති කුලක දෙකෙන් A කුලකය කුමක්ද?",v:"twoSeparate",o:["වම් පස ඇති කුලකය","දකුණු පස ඇති කුලකය","කුලක දෙකම","කිසිවක් නොවේ"],a:0,e:"රූපයේ වම් පස ඇති වෘත්තය A ලෙස නම් කර ඇත. එහි අවයව 1 සහ 2 වේ."},
+{part:"වෙන් රූප සටහන්",q:"රූපයේ B කුලකයට අයත් අවයව තෝරන්න.",v:"twoSeparate",o:["{1,2}","{3,4}","{5,6}","{1,2,5,6}"],a:2,e:"දකුණු පස ඇති B කුලකයේ අවයව 5 සහ 6 වේ."},
+{part:"වෙන් රූප සටහන්",q:"රූපයේ A කුලකයේ අවයව දෙක නිවැරදිව දැක්වෙන්නේ කුමක්ද?",v:"twoSeparate",o:["{1,2}","{3,4}","{5,6}","{7,8}"],a:0,e:"A කුලකය වම් පස වෘත්තයෙන් දැක්වෙන අතර එහි 1 සහ 2 ඇත."},
+{part:"වෙන් රූප සටහන්",q:"රූපයේ කුලක දෙකේම අවයව ගණන එකතුව කීයද?",v:"twoSeparate",o:["2","3","4","6"],a:2,e:"A කුලකයේ අවයව 2ක් සහ B කුලකයේ අවයව 2ක් ඇත. එකතුව 4කි."}
+];
+
+let index=0, score=0, answered=false, musicOn=false, audioCtx=null, melodyTimer=null;
+function venn(type){
+ let svg='';
+ if(type==="singleA" || type==="singleB"){
+   const label=type==="singleA"?"A":"B";
+   const vals=type==="singleA"?"1, 2, 3":"5, 6";
+   svg=`<circle cx="220" cy="95" r="68" fill="#68b9ff55" stroke="#1677c8" stroke-width="3"/>
+   <text x="220" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#155a9b">${label}</text>
+   <text x="220" y="105" text-anchor="middle" font-size="22" font-weight="bold" fill="#142344">${vals}</text>`;
+ } else {
+   svg=`<circle cx="125" cy="95" r="62" fill="#68b9ff55" stroke="#1677c8" stroke-width="3"/>
+   <circle cx="315" cy="95" r="62" fill="#ffb2cc66" stroke="#d34b80" stroke-width="3"/>
+   <text x="125" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#155a9b">A</text>
+   <text x="315" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#a72e61">B</text>
+   <text x="125" y="105" text-anchor="middle" font-size="22" font-weight="bold" fill="#142344">1, 2</text>
+   <text x="315" y="105" text-anchor="middle" font-size="22" font-weight="bold" fill="#142344">5, 6</text>`;
+ }
+ return `<div class="diagram"><svg class="venn" viewBox="0 0 440 190" role="img" aria-label="වෙන් රූප සටහන">
+ <rect x="5" y="5" width="430" height="180" rx="12" fill="#f7fbff" stroke="#b6c7e8"/>
+ ${svg}</svg><div style="font-weight:800">කුලක නිරූපණය</div></div>`;
+}
+function startQuiz(){document.getElementById('welcome').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()}
+function render(){
+ answered=false;const q=questions[index];
+ document.getElementById('part').textContent=q.part;
+ document.getElementById('progressText').textContent=`ප්‍රශ්නය ${index+1} / ${questions.length}`;
+ document.getElementById('scoreText').textContent=`ලකුණු: ${score}`;
+ document.getElementById('fill').style.width=(index/questions.length*100)+'%';
+ document.getElementById('qnum').textContent=`ප්‍රශ්නය ${index+1}  •  ලකුණු 4`;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('visual').innerHTML=q.v?venn(q.v):'';
+ document.getElementById('feedback').innerHTML='';
+ document.getElementById('nextBtn').classList.add('hidden');
+ const box=document.getElementById('options');box.innerHTML='';
+ q.o.forEach((option,i)=>{const b=document.createElement('button');b.className='option';b.textContent=['(අ) ','(ආ) ','(ඇ) ','(ඈ) '][i]+option;b.onclick=()=>choose(i,b);box.appendChild(b)});
+}
+function choose(choice,button){
+ if(answered)return;answered=true;const q=questions[index];const buttons=[...document.querySelectorAll('.option')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct')});
+ const good=choice===q.a;if(good){score+=4;button.classList.add('correct');sound(true)}else{button.classList.add('wrong');sound(false)}
+ document.getElementById('scoreText').textContent=`ලකුණු: ${score}`;
+ const fb=document.getElementById('feedback');fb.className='feedback '+(good?'good':'bad');
+ fb.innerHTML=`<div class="mascot"><div class="face">${good?'🦉':'🦊'}</div><div class="bubble">${good?'හරිම හරි! විශිෂ්ටයි! 🌟':'අපි එකට නිවැරදි පිළිතුර ඉගෙන ගනිමු! 💡'}<br>${q.e}</div></div>`;
+ document.getElementById('nextBtn').textContent=index===questions.length-1?'ප්‍රතිඵල බලමු 🏆':'ඊළඟ ප්‍රශ්නය ➜';
+ document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextQuestion(){index++;if(index<questions.length)render();else finish()}
+function finish(){
+ document.getElementById('quiz').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');
+ const pct=score;const grade=pct>=80?'A':pct>=65?'B':pct>=50?'C':'D';
+ document.getElementById('finalScore').textContent=score+' / 100';
+ document.getElementById('finalGrade').textContent='ලබාගත් ශ්‍රේණිය: '+grade;
+ document.getElementById('message').textContent=grade==='A'?'අතිවිශිෂ්ටයි! ඔබ ඉතා හොඳින් දක්ෂතා පෙන්වා ඇත.':grade==='B'?'ඉතා හොඳයි! තව ටිකක් පුහුණු වීමෙන් ඉහළටම යා හැකියි.':grade==='C'?'හොඳ උත්සාහයක්! පිළිතුරු නැවත අධ්‍යයනය කරමු.':'උත්සාහය අගය කරමු. පැහැදිලි කිරීම් නැවත කියවා පුහුණු වන්න.';
+ window.finalGrade=grade;
+}
+function makeCertificate(){const name=document.getElementById('studentName').value.trim();if(!name){alert('කරුණාකර ඔබගේ නම ඇතුළත් කරන්න.');return}
+ document.getElementById('certName').textContent=name;document.getElementById('certScore').textContent=`ලකුණු ${score} / 100`;document.getElementById('certGrade').textContent=`ශ්‍රේණිය ${window.finalGrade}`;
+ document.getElementById('certificate').style.display='block';document.getElementById('printBtn').classList.remove('hidden');document.getElementById('certificate').scrollIntoView({behavior:'smooth'});
+}
+function sendResult(){const name=document.getElementById('studentName').value.trim()||'නම සඳහන් කර නැත';const msg=`අමිල සම්පත් | ගණිතය 7\\nදෙවන පාඩම - කුලක\\nශිෂ්‍යයා: ${name}\\nලකුණු: ${score}/100\\nශ්‍රේණිය: ${window.finalGrade||''}`;window.open('https://wa.me/94718381690?text='+encodeURIComponent(msg),'_blank')}
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(freq,duration=0.18,type='sine',vol=0.04){const c=getAudio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration)}
+function sound(ok){if(!musicOn)return;if(ok){tone(660,.12);setTimeout(()=>tone(880,.18),100)}else{tone(260,.22,'triangle',.025)}}
+function toggleMusic(){musicOn=!musicOn;document.getElementById('musicBtn').textContent=musicOn?'♫ සංගීතය නවත්වන්න':'♫ සංගීතය ක්‍රියාත්මක කරන්න';if(musicOn){getAudio();let notes=[392,494,587,494,440,523,659,523],i=0;clearInterval(melodyTimer);melodyTimer=setInterval(()=>{if(musicOn)tone(notes[i++%notes.length],.28,'sine',.018)},430)}else{clearInterval(melodyTimer)}}
+</script>
+</body></html>
